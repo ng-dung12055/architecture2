@@ -575,18 +575,3 @@ Trong môi trường phát triển và thử nghiệm, hệ thống có thể tr
 - `postgres`
 - `ai-worker`
 
-Khi mở rộng lên môi trường production, có thể chuyển sang Kubernetes hoặc một nền tảng container orchestration khác để:
-- scale service tự động;
-- giám sát tài nguyên;
-- quản lý secret và cấu hình;
-- triển khai rolling update;
-- đảm bảo tính sẵn sàng cao.
-
----
-
-## 8. Kết luận
-Tài liệu kiến trúc này mô tả một mô hình hệ thống phù hợp với định hướng của đề tài nghiên cứu: **ứng dụng RabbitMQ kết hợp Generative AI trong phát triển hệ thống hỗ trợ tạo sinh và quản lý ngân hàng câu hỏi trắc nghiệm** phục vụ sinh viên khối ngành kỹ thuật trong giáo dục đại học.
-
-Kiến trúc microservice giúp hệ thống dễ mở rộng và dễ bảo trì. RabbitMQ đóng vai trò trung tâm trong giao tiếp bất đồng bộ, đặc biệt hữu ích với các tác vụ AI có thời gian xử lý dài. AI Generation Service và AI Worker là hạt nhân công nghệ để tự động hóa việc sinh câu hỏi từ tài liệu học tập. Trong khi đó, Question Bank Service và Exam Service đảm nhiệm việc chuyển kết quả AI thành giá trị sử dụng thực tế trong hoạt động kiểm tra, đánh giá và quản lý học tập.
-
-Từ kiến trúc này, nhóm nghiên cứu có thể tiếp tục phát triển prototype, xây dựng API chi tiết, thiết kế database vật lý và triển khai kiểm thử hiệu năng cho các luồng nghiệp vụ chính của hệ thống.
